@@ -6,7 +6,6 @@ const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
   RFPHelper: "resource://gre/modules/RFPHelper.sys.mjs",
-  SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
   SecurityLevelPrefs: "moz-src:///toolkit/components/securitylevel/SecurityLevel.sys.mjs",
   TorConnectParent: "moz-src:///browser/components/torconnect/TorConnectParent.sys.mjs",
   TorDomainIsolator: "moz-src:///toolkit/components/tor-launcher/TorDomainIsolator.sys.mjs",
@@ -592,6 +591,14 @@ export const PuriliWindow = {
       },
       matches: ["about:tor"],
     });
+    ChromeUtils.registerWindowActor("PuriliResults", {
+      parent: { esModuleURI: "chrome://purili/content/PuriliResultsParent.sys.mjs" },
+      child: {
+        esModuleURI: "chrome://purili/content/PuriliResultsChild.sys.mjs",
+        events: { DOMContentLoaded: {} },
+      },
+      matches: ["https://puri.li/*"],
+    });
     if (
       !ui.withoutTor &&
       !Services.prefs.getBoolPref(LEVEL_ASKED_PREF, false) &&
@@ -599,31 +606,8 @@ export const PuriliWindow = {
     ) {
       ui.askSecurityLevel();
     }
-    this.matchSearchToLevel().catch(console.error);
   },
 
   /** The window's Purili UI, for the start page's actor. */
   get: win => windows.get(win),
-
-  /**
-   * Purili search needs scripts, which Safest turns off. Use DuckDuckGo at that
-   * level, and go back to Purili when the person leaves it.
-   */
-  async matchSearchToLevel() {
-    const pref = "purili.search.switched_for_safest";
-    const switched = Services.prefs.getBoolPref(pref, false);
-    const safest = lazy.SecurityLevelPrefs.securityLevel === "safest";
-    if (safest === switched) {
-      return;
-    }
-    await lazy.SearchService.init();
-    const current = await lazy.SearchService.getDefault();
-    const [from, to] = safest ? ["purili", "ddg"] : ["ddg", "purili"];
-    if (current.id === from) {
-      const engine = lazy.SearchService.getEngineById(to);
-      await lazy.SearchService.setDefault(engine, lazy.SearchService.CHANGE_REASON.UNKNOWN);
-      await lazy.SearchService.setDefaultPrivate(engine, lazy.SearchService.CHANGE_REASON.UNKNOWN);
-    }
-    Services.prefs.setBoolPref(pref, safest);
-  },
 };

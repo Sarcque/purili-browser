@@ -38,6 +38,10 @@ Build with the new archive. `build.py` stops if a Tor Browser file that Purili d
 - **Other systems.** Only Linux x86_64 is covered.
 - **An independent review** of the changes, before anyone relies on them for their safety.
 
+## Search at the Safest level
+
+puri.li/search needs scripts, which Safest turns off. There, `PuriliResultsParent.sys.mjs` asks Purili's public API (no key) over the same Tor route as the page, and `PuriliResultsChild.sys.mjs` shows the answer as plain text and links on the same address. If puri.li/search ever shows results without scripts, remove both files, `results.css` and their registration in `PuriliWindow.sys.mjs`.
+
 ## Connect window
 
 `connect-window/purili_connect.py` is the Connect screen for the launcher in `../network-wall`, which starts Tor before the browser. It needs Python 3 with GTK 4 (`python3-gi python3-gi-cairo gir1.2-gtk-4.0`).

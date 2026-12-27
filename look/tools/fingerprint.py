@@ -6,10 +6,10 @@
 Exits 1 on any difference. Runs with a pretend Tor, so it needs no network.
 JOBS sets how many browsers run at the same time.
 """
-import hashlib, http.server, json, os, sys, threading, time, zipfile
+import http.server, os, ssl, subprocess, sys, tempfile, threading, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from drive import TB
+from drive import TB, level_prefs
 
 # Screen size, and what is special about the window:
 #   ""         an ordinary start
@@ -36,7 +36,16 @@ def serve():
         def log_message(self, *a): pass
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    return s.server_port, seen
+    # Safer blocks scripts on sites without a secure connection.
+    folder = tempfile.mkdtemp()
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=127.0.0.1",
+                    "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", f"{folder}/key", "-out", f"{folder}/cert"], check=True, capture_output=True)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(f"{folder}/cert", f"{folder}/key")
+    secure = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    secure.socket = context.wrap_socket(secure.socket, server_side=True)
+    threading.Thread(target=secure.serve_forever, daemon=True).start()
+    return {"http": s.server_port, "https": secure.server_port}, seen
 
 
 def changed_files(stock, purili):
@@ -67,7 +76,7 @@ def run(job):
     prefs = {"purili.security_level.asked": True, "network.proxy.type": 0, "network.proxy.allow_hijacking_localhost": False,
              "browser.tabs.inTitlebar": 1, "intl.language_notification.shown": kind != "first"}
     if kind == "safer":
-        prefs["browser.security_level.security_slider"] = 2
+        prefs.update(level_prefs("safer"))
     t = TB(root, display, size, prefs=prefs)
     try:
         t.chrome_async("""const cb=arguments[0]; const {TorConnect}=ChromeUtils.importESModule("moz-src:///toolkit/modules/TorConnect.sys.mjs"); TorConnect.beginBootstrapping(); setTimeout(cb,3500)""")
@@ -78,7 +87,8 @@ def run(job):
         elif kind == "maximised":
             t.chrome("window.maximize()")
         path = f"/probe-{label}-{size[0]}-{kind}"
-        t.d.get(f"http://127.0.0.1:{port}{path}")
+        scheme = "https" if kind == "safer" else "http"
+        t.d.get(f"{scheme}://127.0.0.1:{port[scheme]}{path}")
         time.sleep(1.5)
         t.d.set_script_timeout(60)
         return label, case, path, t.d.execute_async_script("const cb=arguments[1]; collect(arguments[0]).then(cb)", files)

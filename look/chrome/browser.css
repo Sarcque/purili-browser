@@ -75,8 +75,8 @@
 .urlbar-input::placeholder, #urlbar-input::placeholder { color: var(--purili-window-soft) !important; opacity: 1 !important; }
 #urlbar { --urlbar-box-background-color: var(--purili-window-raised) !important; --urlbar-box-hover-background-color: var(--purili-window-raised) !important; }
 .searchmode-switcher { background: none !important; color: var(--purili-window-text) !important; }
-#notifications-toolbar notification-message, .notificationbox-stack notification-message { --info-bar-background-color: var(--purili-window-field) !important; --info-bar-background-color-configurable: var(--purili-window-field) !important; --message-bar-background-color: var(--purili-window-field) !important; --background-color-box: var(--purili-window-field) !important; --message-bar-border-color: transparent !important; border: 0 !important; border-radius: 12px !important; margin: 0 12px 8px !important; }
-#notifications-toolbar:has(notification-message) { height: 48px; }
+#notifications-toolbar notification-message, .notificationbox-stack notification-message { --info-bar-background-color: var(--purili-window-field) !important; --info-bar-background-color-configurable: var(--purili-window-field) !important; --message-bar-background-color: var(--purili-window-field) !important; --background-color-box: var(--purili-window-field) !important; --message-bar-border-color: transparent !important; border: 0 !important; border-radius: 12px !important; margin: 0 12px 7px !important; }
+
 notification-message::before { display: none !important; }
 #tor-circuit-button { display: none !important; }
 #new-identity-button { display: none !important; }

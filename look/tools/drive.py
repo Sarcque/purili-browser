@@ -32,6 +32,7 @@ class TB:
         if mock: env["TOR_PROVIDER"] = "mock"
         o = Options()
         o.binary_location = os.path.join(self.browser, "firefox.real")
+        o.accept_insecure_certs = True  # only the tests' own pages are opened
         o.add_argument("-remote-allow-system-access")
         # Test browsers leave out built-in add-ons, but NoScript is what blocks
         # scripts at the higher security levels.

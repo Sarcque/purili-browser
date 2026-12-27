@@ -1,6 +1,5 @@
 // Purili Browser defaults. Nothing here may change what websites can detect.
 pref("purili.security_level.asked", false);
-pref("purili.search.switched_for_safest", false);
 // Tor Browser's updater would replace Purili with plain Tor Browser.
 pref("app.update.auto", false);
 pref("app.update.url.manual", "https://puri.li/");

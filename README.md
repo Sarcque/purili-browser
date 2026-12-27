@@ -23,6 +23,10 @@
 
 ![Security level question](look/screenshots/security-level.png)
 
+**Searches with [Purili](https://puri.li).** At the Safest level, where scripts are off, results appear on a simple page that needs none.
+
+![Search results at the Safest level](look/screenshots/search-safest.png)
+
 **Opens sites without Tor in a separate orange window.** Use it for sites that block Tor. **Those sites see your real IP address.** Purili asks first, and the window can't see your Tor window's profile.
 
 ![The orange window without Tor](look/screenshots/without-tor.png)

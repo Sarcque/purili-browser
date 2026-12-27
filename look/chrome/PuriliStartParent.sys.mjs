@@ -7,7 +7,7 @@ export class PuriliStartParent extends JSWindowActorParent {
     switch (message.name) {
       case "PuriliStartState":
         return [
-          SecurityLevelPrefs.securityLevel === "safest" && "PuriliSearchFallback",
+          SecurityLevelPrefs.securityLevel === "safest" && "PuriliSimpleSearch",
           ui?.torIsManaged && "PuriliTorIsManaged",
         ].filter(Boolean);
       case "PuriliSeeRoute":

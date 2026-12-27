@@ -40,12 +40,10 @@ addEventListener("InitialData", ({ detail }) => {
   }
 });
 
-// Purili search needs JavaScript, which the Safest level turns off.
-addEventListener("PuriliSearchFallback", () => {
-  document.getElementById("search-form").action =
-    "https://html.duckduckgo.com/html";
+// At the Safest level Purili search has a simpler page, without bangs.
+addEventListener("PuriliSimpleSearch", () => {
   document.l10n.setAttributes(
     document.getElementById("search-input"),
-    "purili-start-search-fallback"
+    "purili-start-search-simple"
   );
 });

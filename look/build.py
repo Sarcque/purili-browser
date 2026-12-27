@@ -103,6 +103,8 @@ def rebrand(app, gre):
                  '<html:link rel="localization" href="toolkit/global/tor-browser.ftl"/>\n    <html:link rel="localization" href="browser/purili.ftl"/>')
     # Tor Browser's updater is off, and its help pages and donations aren't ours.
     replace_once(app, about, 'data-l10n-id="update-policy-disabled"', 'data-l10n-id="purili-about-updates"')
+    script = '<script src="chrome://browser/content/aboutDialog.js"/>'
+    replace_once(app, about, script, script + '\n  <script src="chrome://purili/content/about.js"/>')
     for part in ('id="aboutDialogHelpLink"', 'id="submit-feedback"', 'id="helpDesc"'):
         replace_once(app, about, part, part + ' style="display: none"')
     for link in ("about-dialog-questions-link", "about-dialog-grow-tor-network-link"):

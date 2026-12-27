@@ -6,10 +6,10 @@ purili-brand-without-tor = Without Tor
 purili-start-search =
     .placeholder = Search, or ! for bangs
     .aria-label = Search Purili
-# Shown at the Safest security level, where JavaScript is off.
-purili-start-search-fallback =
-    .placeholder = Search with DuckDuckGo
-    .aria-label = Search with DuckDuckGo
+# At the Safest level. Bangs need scripts on puri.li.
+purili-start-search-simple =
+    .placeholder = Search
+    .aria-label = Search Purili
 purili-start-search-button = Search
 purili-start-tor-heading = Tor is on
 purili-start-tor-body = Websites see a Tor address, not your real IP address.
@@ -96,7 +96,7 @@ purili-level-standard-detail = Everything on websites works.
 purili-level-safer = Safer
 purili-level-safer-detail = Scripts are off on sites without a secure connection, so those may break. You click to play video and sound. Some fonts and math symbols are missing.
 purili-level-safest = Safest
-purili-level-safest-detail = Scripts are off everywhere, so many sites, logins and videos won’t work. Some images and icons are missing. Searches use DuckDuckGo, because Purili search needs scripts.
+purili-level-safest-detail = Scripts are off everywhere, so many sites, logins and videos won’t work. Some images and icons are missing. Purili search shows a simpler page.
 purili-level-note = You can change this later with the shield in the toolbar.
 purili-level-continue = Continue
 purili-level-restart = Restart and continue
@@ -109,3 +109,17 @@ purili-about = { -brand-short-name } is based on Tor Browser. It isn’t made or
 
 # About window
 purili-about-updates = This build does not update itself.
+purili-about-updates-released = Purili updates itself through Tor. Updates are used the next time you start it.
+
+# Simple search results at the Safest level
+purili-results-search = Search
+purili-results-none = No results for “{ $query }”.
+purili-results-failed = Purili search didn’t answer.
+purili-results-retry = Try again
+# These two are followed by a search term.
+purili-results-showing = Showing results for
+purili-results-instead = Search instead for
+purili-results-suggestion = Did you mean
+purili-results-previous = Previous
+purili-results-next = Next
+purili-results-note = This is the simple version of Purili search, because scripts are off at the Safest level.

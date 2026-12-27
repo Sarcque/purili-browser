@@ -1,0 +1,26 @@
+/* The simple results page for the Safest level (PuriliResultsChild.sys.mjs). */
+/* Colours from tokens.css, which can't be imported: websites may not load its
+   fonts, and Safest blocks web fonts anyway, so the text uses the system font. */
+:root { --purili-font: sans-serif; --purili-moss: #3a4a2e; --purili-paper: #f3f2ee; --purili-ink: #15150f; --purili-ink-soft: #55564b; --purili-green-card: #dde3d3; }
+:root { background: var(--purili-paper); color: var(--purili-ink); color-scheme: light; }
+body { box-sizing: border-box; max-width: 860px; margin: 0 auto; padding: 36px 32px 48px; font: 17px/1.5 var(--purili-font); }
+a { color: inherit; }
+header { display: flex; align-items: center; gap: 28px; margin-bottom: 34px; }
+.logo { font-size: 32px; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
+.logo span { color: var(--purili-moss); }
+form { flex: 1; display: flex; gap: 12px; padding-block: 6px; border-bottom: 2px solid var(--purili-moss); }
+input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 19px; }
+form:focus-within { border-color: var(--purili-ink); box-shadow: 0 2px 0 var(--purili-ink); }
+button { border: 0; border-radius: 99px; padding: 10px 24px; background: var(--purili-ink); color: #fff; font: 600 16px var(--purili-font); cursor: pointer; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { margin-bottom: 28px; overflow-wrap: anywhere; }
+li a { display: block; text-decoration: none; }
+li a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+cite { font-style: normal; font-size: 14px; color: var(--purili-ink-soft); }
+h2 { margin: 2px 0 4px; font-size: 21px; line-height: 1.25; font-weight: 650; color: var(--purili-moss); }
+li a:visited h2 { color: var(--purili-ink-soft); }
+li p { margin: 0; color: #45463c; }
+nav { display: flex; gap: 12px; }
+nav a { border-radius: 99px; padding: 11px 24px; background: var(--purili-green-card); font-weight: 600; text-decoration: none; }
+:is(a, button):focus-visible { outline: 2px solid var(--purili-ink); outline-offset: 3px; }
+footer { margin-top: 44px; font-size: 14px; color: var(--purili-ink-soft); }

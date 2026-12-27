@@ -1,0 +1,12 @@
+# Server: repeats the signed "this is still the newest" note.
+[Unit]
+Description=Refresh the Purili update note
+
+[Service]
+Type=oneshot
+User=purili-updates
+ExecStart=/usr/local/bin/purili-release refresh --repo /srv/purili-updates --online-key file:/etc/purili-updates/online.pem
+ProtectSystem=strict
+ReadWritePaths=/srv/purili-updates
+PrivateNetwork=yes
+NoNewPrivileges=yes

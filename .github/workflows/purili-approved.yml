@@ -1,0 +1,52 @@
+# Used only when the automatic signature is off (PURILI_APPROVAL=manual).
+name: Purili publish an approved release
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Number of the "Purili updates" run that built the release
+        required: true
+      approved:
+        description: Contents of the signed targets.json
+        required: true
+      new_root:
+        description: Contents of a new root.json, only when keys change
+permissions: {}
+env:
+  PURILI_METADATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/metadata
+jobs:
+  publish:
+    if: vars.PURILI_UPDATES == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: purili-online
+    concurrency: { group: purili-state }
+    permissions: { contents: write, pages: write, actions: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: updates, path: state, persist-credentials: true }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version-file: updates/go.mod, cache: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-a
+          path: staged-a
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - env:
+          ONLINE_KEY: ${{ secrets.ONLINE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ inputs.approved }}
+          NEW_ROOT: ${{ inputs.new_root }}
+        run: |
+          umask 077
+          printf '%s\n' "$ONLINE_KEY" > "$RUNNER_TEMP/online.pem"
+          printf '%s\n' "$APPROVED" > "$RUNNER_TEMP/targets.json"
+          if [ -n "$NEW_ROOT" ]; then
+            printf '%s\n' "$NEW_ROOT" > "$RUNNER_TEMP/root.json"
+            export PURILI_NEW_ROOT="$RUNNER_TEMP/root.json"
+          fi
+          PURILI_ONLINE_KEY="$RUNNER_TEMP/online.pem" PURILI_APPROVED="$RUNNER_TEMP/targets.json" \
+            updates/ci/publish.sh state staged-a

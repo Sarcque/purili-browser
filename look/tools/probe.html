@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>probe</title><body><div id=box style="position:absolute;visibility:hidden;font-size:72px"></div>
+<script>
+// Collects what a website can learn. Both browsers must give the same answers.
+window.collect = async (files) => {
+  const r = {};
+  const put = async (k, f) => { try { r[k] = await f(); } catch (e) { r[k] = "threw " + e.name + ": " + e.message; } };
+  const dump = o => { const out = {}; for (const k in o) { try { const v = o[k]; if (typeof v !== "function") out[k] = typeof v === "object" ? String(v) : v; } catch (e) { out[k] = e.name; } } return out; };
+  await put("navigator", () => dump(navigator));
+  await put("languages", () => navigator.languages.join());
+  await put("screen", () => dump(screen));
+  await put("sizes", () => [innerWidth, innerHeight, outerWidth, outerHeight, screenX, screenY, mozInnerScreenX, mozInnerScreenY, devicePixelRatio, scrollbars.visible, toolbar.visible, visualViewport.width, visualViewport.height]);
+  await put("globals", () => Object.getOwnPropertyNames(window).filter(k => k !== "collect").sort().join());
+  await put("media", () => Object.fromEntries(["(prefers-color-scheme: dark)", "(prefers-color-scheme: light)", "(prefers-contrast: more)", "(forced-colors: active)", "(prefers-reduced-motion: reduce)", "(prefers-reduced-transparency: reduce)", "(hover: hover)", "(pointer: fine)", "(any-pointer: coarse)", "(color-gamut: p3)", "(dynamic-range: high)", "(inverted-colors: inverted)", "(display-mode: browser)", "(-moz-platform: linux)", "(monochrome)"].map(q => [q, matchMedia(q).matches])));
+  await put("systemColors", () => { const d = document.createElement("div"); document.body.append(d); return ["Canvas", "CanvasText", "LinkText", "ButtonFace", "ButtonText", "ButtonBorder", "Field", "FieldText", "Highlight", "HighlightText", "SelectedItem", "SelectedItemText", "AccentColor", "AccentColorText", "GrayText", "Mark", "ActiveText", "VisitedText", "-moz-dialog", "-moz-dialogtext", "Menu", "MenuText", "ActiveCaption", "InactiveCaption", "ThreeDShadow", "Window", "InfoBackground"].map(c => { d.style.color = ""; d.style.color = c; return c + "=" + getComputedStyle(d).color; }); });
+  await put("systemFonts", () => { const d = document.createElement("div"); document.body.append(d); return ["caption", "icon", "menu", "message-box", "small-caption", "status-bar"].map(f => { d.style.font = f; const s = getComputedStyle(d); return [f, s.fontFamily, s.fontSize, s.fontWeight].join(); }); });
+  await put("fonts", () => { const out = {}; for (const f of ["serif", "sans-serif", "monospace", "system-ui", "cursive", "fantasy", "math", "emoji", "Purili Sans", "Hanken Grotesk", "HankenGrotesk", "Arimo", "Tinos", "Cousine", "Arial", "Helvetica", "Times New Roman", "Courier New", "Noto Sans", "Noto Color Emoji", "DejaVu Sans", "Ubuntu", "Cantarell"]) { box.style.fontFamily = ["serif", "sans-serif", "monospace"].includes(f) ? f : `"${f}", monospace`; if (["system-ui", "cursive", "fantasy", "math", "emoji"].includes(f)) box.style.fontFamily = f; box.textContent = "mmMwWLliI0fiflO&1Ř€😀"; out[f] = [box.offsetWidth, box.offsetHeight]; } return out; });
+  await put("localFont", async () => { const out = []; for (const f of ["Purili Sans", "Hanken Grotesk", "Arimo"]) { try { await new FontFace("t", `local("${f}")`).load(); out.push(f + " yes"); } catch (e) { out.push(f + " no"); } } return out; });
+  await put("intl", () => [JSON.stringify(Intl.DateTimeFormat().resolvedOptions()), new Date(0).toLocaleString(), (1234.5).toLocaleString(), new Date(0).getTimezoneOffset()]);
+  await put("canvas", () => { const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d"); x.fillStyle = "red"; x.fillRect(0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; return ["is all red:", d.every((v, i) => v === [255, 0, 0, 255][i % 4])]; });
+  await put("textMetrics", () => { const x = document.createElement("canvas").getContext("2d"); x.font = "20px sans-serif"; return x.measureText("Purili wide text").width; });
+  await put("webgl", () => { const g = document.createElement("canvas").getContext("webgl"); return g ? [g.getParameter(g.VENDOR), g.getParameter(g.RENDERER), g.getParameter(g.MAX_TEXTURE_SIZE), g.getSupportedExtensions().join()] : null; });
+  await put("audio", () => { const a = new OfflineAudioContext(1, 44100, 44100); return [a.sampleRate, a.destination.maxChannelCount]; });
+  await put("plugins", () => [...navigator.plugins].map(p => p.name));
+  await put("storage", async () => JSON.stringify(await navigator.storage.estimate()));
+  await put("permissions", async () => { const out = []; for (const name of ["geolocation", "notifications", "camera", "microphone", "persistent-storage"]) { try { out.push(name + " " + (await navigator.permissions.query({ name })).state); } catch (e) { out.push(name + " " + e.name); } } return out; });
+  await put("devices", async () => (await navigator.mediaDevices?.enumerateDevices())?.map(d => d.kind));
+  await put("validation", () => { const i = document.createElement("input"); i.required = true; const n = document.createElement("input"); n.type = "email"; n.value = "x"; return [i.validationMessage, n.validationMessage]; });
+  await put("errors", () => { try { null.x; } catch (e) { return [e.message, Error.captureStackTrace ? 1 : 0]; } });
+  await put("search", () => [typeof window.external, String(window.external?.AddSearchProvider)]);
+  await put("schemes", async () => { const out = []; for (const u of ["about:tor", "about:torconnect", "chrome://purili/content/start.html", "resource://purili/x", "about:purili"]) { try { await fetch(u); out.push(u + " ok"); } catch (e) { out.push(u + " " + e.name + e.message); } } return out; });
+  // Built-in files. Try to load each one as an image, a stylesheet and a script.
+  await put("files", async () => {
+    const out = {};
+    const attempt = (tag, props) => new Promise(done => {
+      const e = document.createElement(tag); const t = setTimeout(() => finish("timeout"), 8000);
+      const finish = v => { clearTimeout(t); e.remove(); done(v); };
+      e.onload = () => finish(tag === "img" ? `loaded ${e.naturalWidth}x${e.naturalHeight}` : tag === "link" ? "loaded " + getComputedStyle(document.body).cssText.length + getComputedStyle(document.body).margin + getComputedStyle(document.body).display : "loaded");
+      e.onerror = () => finish("error"); Object.assign(e, props); document.head.append(e);
+    });
+    onerror = () => true;
+    const queue = [...files];
+    await Promise.all(Array.from({ length: 12 }, async () => { let u; while ((u = queue.pop())) {
+      const kind = /\.(svg|png|ico|gif|jpe?g|webp)$/.test(u) ? "img" : u.endsWith(".css") ? "link" : "script";
+      out[u] = await attempt(kind, kind === "link" ? { rel: "stylesheet", href: u } : { src: u });
+    } }));
+    return out;
+  });
+  return r;
+};
+</script>

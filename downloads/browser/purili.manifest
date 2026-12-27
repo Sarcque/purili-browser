@@ -1,0 +1,1 @@
+category browser-window-load chrome://purili/content/downloads/PuriliDownloads.sys.mjs PuriliDownloads.init

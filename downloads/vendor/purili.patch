@@ -1,0 +1,26 @@
+--- a/libmat2/images.py	2026-08-04 13:43:04.000000000 +0000
++++ b/libmat2/images.py	2026-12-27 18:26:53.495404794 +0000
+@@ -33,11 +33,12 @@
+             if has_viewbox is False:
+                 raise ValueError
+             _, width, height = svg.get_intrinsic_size_in_pixels()
++            viewbox.x, viewbox.y, viewbox.width, viewbox.height = 0, 0, width, height
+         except AttributeError:
+             dimensions = svg.get_dimensions()
+             height, width = dimensions.height, dimensions.width
+ 
+-        surface = cairo.SVGSurface(self.output_filename, height, width)
++        surface = cairo.SVGSurface(self.output_filename, width, height)
+         context = cairo.Context(surface)
+         try:
+             svg.render_document(context, viewbox)
+--- a/libmat2/video.py	2026-08-04 13:43:04.000000000 +0000
++++ b/libmat2/video.py	2026-12-27 18:27:19.588168921 +0000
+@@ -21,6 +21,7 @@
+                '-i', self.filename,      # input file
+                '-y',                     # overwrite existing output file
+                '-map', '0',              # copy everything all streams from input to output
++               '-dn',                    # drop data streams, such as a camera's GPS track
+                '-codec', 'copy',         # don't decode anything, just copy (speed!)
+                '-loglevel', 'panic',     # Don't show log
+                '-hide_banner',           # hide the banner

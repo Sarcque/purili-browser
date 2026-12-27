@@ -1,0 +1,2 @@
+category browser-before-ui-startup chrome://purili/content/tor-off-and-adblock/PuriliModes.sys.mjs PuriliModes.startup
+category browser-window-load chrome://purili/content/tor-off-and-adblock/PuriliModes.sys.mjs PuriliModes.initWindow

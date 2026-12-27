@@ -1,0 +1,178 @@
+/* The Purili browser window. Loaded into browser.xhtml by PuriliWindow.sys.mjs.
+   Nothing here may change the page area's size after a window has opened. */
+@import url("chrome://purili/content/tokens.css");
+@namespace html "http://www.w3.org/1999/xhtml";
+
+:root {
+  --purili-window: var(--purili-frame);
+  --purili-window-raised: var(--purili-raised);
+  --purili-window-field: var(--purili-field);
+  --purili-window-text: #fff;
+  --purili-window-soft: var(--purili-sage-text);
+  --purili-window-accent: var(--purili-sage);
+  color-scheme: dark !important;
+  font-family: var(--purili-font) !important;
+}
+/* Orange has one meaning: Tor is off. */
+:root[purili-mode="without-tor"] {
+  --purili-window: var(--purili-off);
+  --purili-window-raised: #ffb888;
+  --purili-window-field: #ffe6d5;
+  --purili-window-text: var(--purili-ink);
+  --purili-window-soft: #52270c;
+  --purili-window-accent: #7a320a;
+  color-scheme: light !important;
+}
+
+@media not (forced-colors) {
+  :root {
+    --toolbox-background-color: var(--purili-window) !important;
+    --toolbox-background-color-inactive: var(--purili-window) !important;
+    --toolbox-text-color: var(--purili-window-text) !important;
+    --toolbox-text-color-inactive: var(--purili-window-soft) !important;
+    --toolbar-background-color: var(--purili-window) !important;
+    --toolbar-text-color: var(--purili-window-text) !important;
+    --toolbar-color-scheme: inherit !important;
+    --toolbar-field-background-color: var(--purili-window-field) !important;
+    --toolbar-field-background-color-focus: var(--purili-window-field) !important;
+    --toolbar-field-text-color: var(--purili-window-text) !important;
+    --toolbar-field-text-color-focus: var(--purili-window-text) !important;
+    --toolbar-field-border-color: transparent !important;
+    --toolbar-field-border-color-focus: var(--purili-window-accent) !important;
+    --toolbarbutton-icon-fill: var(--purili-window-text) !important;
+    --toolbarbutton-background-color-hover: color-mix(in srgb, var(--purili-window-raised) 60%, transparent) !important;
+    --toolbarbutton-background-color-active: var(--purili-window-raised) !important;
+    --tab-background-color-selected: var(--purili-window-raised) !important;
+    --tab-text-color-selected: var(--purili-window-text) !important;
+    --tab-background-color-hover: color-mix(in srgb, var(--purili-window-raised) 50%, transparent) !important;
+    --chrome-content-separator-color: transparent !important;
+    --tabs-navbar-separator-color: transparent !important;
+    --focus-outline-color: var(--purili-window-accent) !important;
+    --color-accent-primary: var(--purili-window-accent) !important;
+    --urlbarView-highlight-background: var(--purili-window-raised) !important;
+    --urlbarView-highlight-color: var(--purili-window-text) !important;
+    --panel-background-color: var(--purili-window) !important;
+    --panel-text-color: var(--purili-window-text) !important;
+    --panel-border-color: var(--purili-window-raised) !important;
+  }
+  #navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #browser { background: var(--purili-window) !important; color: var(--purili-window-text) !important; }
+  #navigator-toolbox { border: 0 !important; }
+}
+
+/* Tabs */
+#TabsToolbar { --tab-border-radius: 12px !important; --tab-min-height: 36px !important; padding-inline-start: 12px; font-size: 14px; }
+.titlebar-spacer { display: none !important; }
+.tabbrowser-tab { font-size: 14px; }
+.tabbrowser-tab:not([selected]) { color: var(--purili-window-soft) !important; }
+.tab-background { box-shadow: none !important; outline: 0 !important; }
+.private-browsing-indicator-with-label, .tor-connect-titlebar-status, #firefox-view-button { display: none !important; }
+
+/* Address bar */
+#nav-bar { padding: 0 12px 4px !important; height: 40px !important; box-sizing: border-box; box-shadow: none !important; }
+#urlbar, #urlbar-input { font-size: 15px !important; }
+.urlbar-background { border-radius: 20px !important; }
+#urlbar[breakout-extend] > .urlbar-background { border-radius: 20px !important; }
+.urlbar-input::placeholder, #urlbar-input::placeholder { color: var(--purili-window-soft) !important; opacity: 1 !important; }
+#urlbar { --urlbar-box-background-color: var(--purili-window-raised) !important; --urlbar-box-hover-background-color: var(--purili-window-raised) !important; }
+.searchmode-switcher { background: none !important; color: var(--purili-window-text) !important; }
+#notifications-toolbar notification-message, .notificationbox-stack notification-message { --info-bar-background-color: var(--purili-window-field) !important; --info-bar-background-color-configurable: var(--purili-window-field) !important; --message-bar-background-color: var(--purili-window-field) !important; --background-color-box: var(--purili-window-field) !important; --message-bar-border-color: transparent !important; border: 0 !important; border-radius: 12px !important; margin: 0 12px 8px !important; }
+#notifications-toolbar:has(notification-message) { height: 48px; }
+notification-message::before { display: none !important; }
+#tor-circuit-button { display: none !important; }
+#new-identity-button { display: none !important; }
+#identity-box[pageproxystate="valid"].chromeUI > .identity-box-button { background: none !important; }
+
+/* A blank page in a window without Tor should still look like a page. */
+:root[purili-mode="without-tor"] .browserStack > browser { background: #fff; }
+
+/* Pills */
+#purili-actions { align-items: center; gap: 4px; margin-inline: 4px; }
+.purili-pill { appearance: none !important; margin: 0 !important; padding: 0 !important; -moz-context-properties: fill, stroke; }
+.purili-pill > .toolbarbutton-icon { width: 20px !important; height: 20px !important; padding: 0 !important; margin: 0 !important; background: none !important; stroke: currentColor; fill: none; -moz-context-properties: fill, stroke; }
+.purili-pill > .toolbarbutton-text { display: block !important; margin: 0 !important; padding: 0 !important; min-width: 0 !important; min-height: 0 !important; background: none !important; font-size: 14px; font-weight: 550; align-self: center; height: auto !important; line-height: 20px !important; }
+.purili-pill { display: flex !important; align-items: center; gap: 8px; height: 36px; padding-inline: 14px !important; border-radius: 99px !important; color: var(--purili-window-text) !important; white-space: nowrap; line-height: 20px; }
+.purili-pill:hover { background: var(--toolbarbutton-background-color-hover) !important; }
+.purili-pill:focus-visible { outline: 2px solid var(--purili-window-accent); outline-offset: 1px; }
+.purili-icon-route { list-style-image: url("chrome://purili/content/icon-route.svg"); }
+#purili-adblock { list-style-image: url("chrome://purili/content/icon-block.svg"); }
+.purili-icon-fresh { list-style-image: url("chrome://purili/content/icon-fresh.svg"); }
+#purili-tor-button { background: var(--purili-window-raised) !important; }
+#purili-tor-button[open] { background: var(--purili-paper) !important; color: var(--purili-ink) !important; }
+#purili-tor-button:is([state="not-connected"], [state="connecting"]) { background: none !important; box-shadow: inset 0 0 0 1.5px var(--purili-window-accent); }
+@media (max-width: 900px) { #purili-fresh-button > .toolbarbutton-text { display: none !important; } }
+#purili-real-ip { box-sizing: border-box; background: var(--purili-ink) url("chrome://purili/content/icon-eye.svg") 14px center / 20px no-repeat !important; color: #fff !important; padding-inline: 42px 16px !important; font: 600 14px/20px var(--purili-font); }
+:root[purili-mode="without-tor"] :is(#purili-tor-button, #purili-fresh-button) { display: none !important; }
+@media (max-width: 1100px) { #purili-adblock > .toolbarbutton-text { display: none !important; } }
+:root[chromehidden~="toolbar"] #purili-actions { display: none; }
+
+/* Page area: a frame around it, as in the mockups. PageFrame in
+   PuriliWindow.sys.mjs shows each part of it only where the page area keeps the
+   size that it has in Tor Browser. The toolbars are as tall as in Tor Browser
+   for the same reason. */
+:root[purili-frame-sides] #browser { margin-inline: 12px; }
+:root[purili-frame-bottom] #browser { margin-bottom: 12px; }
+:root[purili-opening] #notifications-toolbar { display: none; }
+#tabbrowser-tabbox { --letterboxing-bgcolor: var(--purili-window) !important; --letterboxing-border-radius: 12px !important; --letterboxing-border-radius-top: 12px !important; --letterboxing-shadow: none !important; --letterboxing-outline-color: transparent !important; --tabpanel-background-color: var(--purili-window) !important; background: var(--purili-window) !important; }
+.browserContainer { outline: 0 !important; background: var(--purili-window) !important; }
+:root:not([inDOMFullscreen], [inFullscreen]) .browserStack > browser { border-radius: 12px; }
+
+/* Connect screen */
+#purili-window-brand { display: none; }
+:root[purili-mode="without-tor"] #purili-window-brand { display: flex; align-items: center; gap: 9px; margin-inline: 4px 14px; font: 600 14px var(--purili-font); }
+:root[purili-mode="without-tor"] #purili-window-brand::before { content: ""; box-sizing: border-box; width: 16px; height: 16px; border: 4px solid currentColor; border-radius: 50%; }
+:root[purili-connect-screen] #TabsToolbar > :not(.titlebar-buttonbox-container, #purili-window-brand),
+:root[purili-connect-screen] #nav-bar > :not(#PanelUI-button) { visibility: hidden; }
+
+/* Ad blocking panel, filled by tor-off-and-adblock */
+#purili-adblock-panel { --panel-background-color: #fff !important; --panel-background: #fff !important; --panel-border-color: transparent !important; --panel-border-radius: 20px !important; --panel-padding: 0 !important; color-scheme: light; }
+#purili-adblock-panel vbox { width: 420px; box-sizing: border-box; padding: 26px; background: #fff; color: var(--purili-ink); font: 15px/1.45 var(--purili-font); }
+#purili-adblock-panel h2 { font-size: 22px; font-weight: 650; margin: 0 0 18px; }
+#purili-adblock-panel html|div { position: relative; padding: 16px 76px 16px 0; border-block: 1px solid #dcdad2; margin-bottom: -1px; }
+#purili-adblock-panel label { display: block; font-size: 16px; font-weight: 600; }
+#purili-adblock-panel p { margin: 4px 0 0; color: #45463c; }
+#purili-adblock-panel vbox > html|p { margin-top: 18px; }
+#purili-adblock-panel input { appearance: none; position: absolute; inset-inline-end: 0; top: 16px; box-sizing: border-box; width: 52px; height: 30px; margin: 0; border: 2px solid #7b7c70; border-radius: 99px; background: radial-gradient(circle at 13px 50%, #7b7c70 9px, transparent 9.5px); }
+#purili-adblock-panel input:checked { border-color: var(--purili-moss); background: radial-gradient(circle at 35px 50%, #fff 9px, var(--purili-moss) 9.5px); }
+#purili-adblock-panel input:focus-visible { outline: 2px solid var(--purili-ink); outline-offset: 2px; }
+
+/* Route panel */
+#purili-route-panel { --panel-background-color: #fff !important; --panel-background: #fff !important; --panel-border-color: transparent !important; --panel-border-radius: 20px !important; --panel-padding: 0 !important; color-scheme: light; }
+.purili-route { width: 380px; box-sizing: border-box; padding: 28px 26px 24px; background: #fff; color: var(--purili-ink); font: 15px/1.4 var(--purili-font); }
+.purili-route h1 { font-size: 22px; font-weight: 650; margin: 0 0 22px; }
+.purili-route ol { list-style: none; margin: 0 0 6px; padding: 0; }
+.purili-route li { position: relative; padding: 0 0 20px 35px; display: grid; }
+.purili-route li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; background: var(--purili-frame); z-index: 1; }
+.purili-route li.you::before { background: var(--purili-sage); }
+.purili-route li.site::before { background: #7d93a8; }
+.purili-route li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 8px; top: 20px; bottom: -1px; border-inline-start: 3px dotted var(--purili-sage); }
+.purili-route .name { font-weight: 600; overflow-wrap: anywhere; }
+.purili-route .detail { color: var(--purili-ink-soft); font-size: 14px; }
+.purili-route .purili-button { width: 100%; }
+.purili-off-link { appearance: none; border: 0; background: none; display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 4px 2px; color: var(--purili-off-text); font: 600 15px var(--purili-font); }
+.purili-off-link:hover span { text-decoration: underline; }
+.purili-route [hidden] { display: none !important; }
+
+/* Dialogs */
+.purili-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.purili-button { appearance: none; border: 0; border-radius: 99px; padding: 13px 28px; margin: 0; min-height: 48px; background: var(--purili-mist); color: var(--purili-ink); font: 600 16px var(--purili-font); }
+.purili-button:hover { background: #d9ddd0; }
+.purili-button.primary { background: var(--purili-frame); color: #fff; }
+.purili-button.primary:hover { background: var(--purili-raised); }
+:is(.purili-button, .purili-off-link, .purili-levels input):focus-visible { outline: 2px solid var(--purili-moss); outline-offset: 2px; }
+.purili-dialog { box-sizing: border-box; width: min(560px, 100vw - 40px); max-height: calc(100vh - 40px); overflow: auto; margin: auto; border: 0; border-radius: 26px; padding: 40px; background: #fff; color: var(--purili-ink); color-scheme: light; font: 17px/1.45 var(--purili-font); box-shadow: 0 24px 70px rgb(0 0 0 / .35); }
+.purili-dialog.wide { width: min(620px, 100vw - 40px); }
+.purili-dialog::backdrop { background: rgb(24 33 19 / .72); }
+.purili-dialog h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.02em; font-weight: 650; margin: 0 0 12px; }
+.purili-dialog p { margin: 0; color: #45463c; }
+.purili-dialog .note { margin-top: 16px; font-size: 15px; }
+.purili-facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.purili-facts li { display: flex; gap: 14px; align-items: center; }
+.purili-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.purili-levels { display: grid; gap: 10px; margin-top: 22px; }
+.purili-levels label { display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; row-gap: 2px; padding: 14px 18px; border-radius: 16px; background: var(--purili-paper); }
+.purili-levels label:has(:checked) { background: var(--purili-green-card); box-shadow: inset 0 0 0 2px var(--purili-moss); }
+.purili-levels input:focus-visible { outline: none; }
+.purili-levels label:has(input:focus-visible) { outline: 2px solid var(--purili-ink); outline-offset: 2px; }
+.purili-levels input { appearance: auto; accent-color: var(--purili-moss); margin: 3px 0 0; width: 18px; height: 18px; }
+.purili-levels .name { font-weight: 650; }
+.purili-levels .detail { grid-column: 2; font-size: 15px; color: #45463c; }

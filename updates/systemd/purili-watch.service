@@ -1,0 +1,19 @@
+# Build machine: looks for a new Tor Browser release and builds it.
+[Unit]
+Description=Build Purili for new Tor Browser releases
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=purili-build
+EnvironmentFile=/etc/purili-build.env
+WorkingDirectory=/srv/purili-browser/updates
+ExecStart=/usr/local/bin/purili-watch --work /var/lib/purili-build --build /srv/purili-browser/updates/build/purili-build.sh --notify /etc/purili-build.notify
+TimeoutStartSec=2h
+ProtectSystem=strict
+ReadWritePaths=/var/lib/purili-build
+CacheDirectory=purili-build
+Environment=HOME=/var/cache/purili-build
+PrivateTmp=yes
+NoNewPrivileges=yes

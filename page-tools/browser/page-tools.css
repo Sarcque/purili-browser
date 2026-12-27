@@ -1,0 +1,50 @@
+/* The page tools' panel and dialog. Colours and fonts come from the look's
+   tokens.css, which browser.css loads. Orange is never used: it means Tor off. */
+.purili-icon-save { list-style-image: url("chrome://purili/content/page-tools/icon-save.svg"); }
+#purili-tools-button { padding-inline: 10px !important; }
+#purili-tools-button > .toolbarbutton-text { display: none !important; }
+#purili-tools-button[open] { background: var(--purili-paper) !important; color: var(--purili-ink) !important; }
+
+#purili-tools-panel { --panel-background-color: #fff !important; --panel-background: #fff !important; --panel-border-color: transparent !important; --panel-border-radius: 20px !important; --panel-padding: 0 !important; color-scheme: light; }
+.purili-tools { width: 380px; box-sizing: border-box; padding: 26px 24px 24px; background: #fff; color: var(--purili-ink); font: 15px/1.4 var(--purili-font); }
+.purili-tools h1 { font-size: 22px; font-weight: 650; margin: 0 0 16px; }
+.purili-tools h2 { font-size: 15px; font-weight: 600; margin: 0 0 8px; color: var(--purili-ink-soft); }
+.purili-tools [hidden], .purili-media [hidden] { display: none !important; }
+.purili-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.purili-shots button, .purili-row { appearance: none; border: 0; border-radius: 16px; margin: 0; background: var(--purili-mist); color: var(--purili-ink); font: 600 14px/1.25 var(--purili-font); }
+.purili-shots button { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 6px 12px; text-align: center; }
+.purili-row { display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; align-items: center; width: 100%; padding: 14px 16px; text-align: start; }
+.purili-row .purili-icon { grid-row: 1 / 3; }
+.purili-row .detail { font-weight: 400; color: var(--purili-ink-soft); }
+:is(.purili-shots button, .purili-row):hover:not(:disabled) { background: #d9ddd0; }
+:is(.purili-shots button, .purili-row):focus-visible { outline: 2px solid var(--purili-moss); outline-offset: 2px; }
+.purili-row:disabled { opacity: .6; }
+.purili-shot { display: block; max-width: 100%; max-height: 260px; margin: 0 auto 16px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(0 0 0 / .14); }
+.purili-tools .status { margin: 0 0 14px; }
+.purili-tools .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.purili-tools .purili-button { padding: 9px 16px; min-height: 42px; font-size: 15px; }
+
+.purili-dialog.purili-media { width: min(860px, 100vw - 40px); padding: 32px; overflow: hidden; }
+.purili-media[open] { display: flex; flex-direction: column; }
+.purili-media h1 { font-size: 26px; }
+.purili-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 15px; }
+.purili-filters label { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; background: var(--purili-mist); font-weight: 550; }
+.purili-filters label:has(:checked) { background: var(--purili-green-card); }
+.purili-filters label.all { margin-inline-start: auto; background: none; padding-inline: 4px; }
+.purili-full { display: flex; align-items: center; gap: 10px; margin: 0 4px 12px; font-size: 15px; }
+.purili-media input { appearance: auto; accent-color: var(--purili-moss); width: 16px; height: 16px; margin: 0; }
+.purili-media :is(label:has(:focus-visible)) { outline: 2px solid var(--purili-moss); outline-offset: 2px; }
+.purili-grid { flex: 1 1 auto; min-height: 120px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: max-content; gap: 12px; padding: 4px; }
+.purili-grid label { position: relative; display: block; padding: 8px; border-radius: 16px; background: var(--purili-paper); }
+.purili-grid label:has(:checked) { background: var(--purili-green-card); box-shadow: inset 0 0 0 2px var(--purili-moss); }
+.purili-grid input { position: absolute; top: 14px; inset-inline-start: 14px; width: 20px; height: 20px; z-index: 1; }
+.purili-grid .picture { display: grid; place-items: center; height: 104px; border-radius: 10px; overflow: hidden; background: #fff; color: var(--purili-ink-soft); }
+.purili-grid .picture canvas { max-width: 100%; max-height: 104px; }
+.purili-grid .picture .purili-icon { width: 32px; height: 32px; }
+.purili-grid .name { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.purili-grid .detail { display: block; min-height: 18px; font-size: 13px; line-height: 18px; color: var(--purili-ink-soft); }
+.purili-media .note { margin-top: 14px; }
+.purili-media progress { appearance: none; width: 100%; height: 10px; margin: 14px 0 8px; border: 0; border-radius: 99px; background: var(--purili-mist); overflow: hidden; }
+.purili-media progress::-moz-progress-bar { background: var(--purili-moss); border-radius: 99px; }
+.purili-media .purili-buttons { margin-top: 20px; }
+.purili-media .purili-button:disabled { opacity: .5; }

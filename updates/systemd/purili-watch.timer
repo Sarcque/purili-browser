@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for a new Tor Browser release every hour
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=10m
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

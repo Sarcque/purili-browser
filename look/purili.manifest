@@ -1,0 +1,9 @@
+# Added to browser/omni.ja's chrome/chrome.manifest by build.py.
+# "purili" must never get contentaccessible=yes: websites could then detect it.
+content purili browser/content/purili/
+override chrome://browser/content/abouttor/aboutTor.html chrome://purili/content/start.html
+override chrome://browser/content/torconnect/aboutTorConnect.html chrome://purili/content/connect.html
+override chrome://global/content/search/base-browser-search-engines.json chrome://purili/content/search-engines.json
+override chrome://global/content/search/base-browser-search-engine-icons.json chrome://purili/content/search-engine-icons.json
+category browser-window-domcontentloaded-before-tabbrowser chrome://purili/content/PuriliWindow.sys.mjs PuriliWindow.prepare
+category browser-window-load chrome://purili/content/PuriliWindow.sys.mjs PuriliWindow.init

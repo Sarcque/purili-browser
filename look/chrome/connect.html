@@ -1,0 +1,225 @@
+<!-- Copyright (c) 2021, The Tor Project, Inc. -->
+<!-- Purili: same elements and ids as aboutTorConnect.html, because Tor Browser's
+     own aboutTorConnect.js still runs this page. Compare the two on every update. -->
+<!doctype html>
+<html>
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src chrome:; object-src 'none'"
+    />
+    <title data-l10n-id="tor-connect-page-title"></title>
+
+    <link rel="stylesheet" href="chrome://global/skin/in-content/common.css" />
+    <link rel="stylesheet" href="chrome://global/skin/tor-common.css" />
+    <link
+      rel="stylesheet"
+      href="chrome://browser/content/torconnect/aboutTorConnect.css"
+    />
+    <!-- inline tokens.css -->
+    <!-- inline connect.css -->
+
+    <link rel="localization" href="branding/brand.ftl" />
+    <link rel="localization" href="toolkit/global/tor-browser.ftl" />
+    <link rel="localization" href="toolkit/global/mozSupportLink.ftl" />
+    <link rel="localization" href="browser/purili.ftl" />
+
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-button.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-toggle.mjs"
+    ></script>
+    <script
+      type="module"
+      src="chrome://global/content/elements/moz-support-link.mjs"
+    ></script>
+  </head>
+  <body>
+    <div id="purili-brand" data-l10n-id="purili-brand"></div>
+    <div
+      id="progressBar"
+      role="progressbar"
+      aria-valuenow="0"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-labelledby="tor-connect-heading"
+      hidden="hidden"
+    >
+      <div id="progressSolid"></div>
+      <div id="progressBackground"></div>
+      <div id="progressBarBackground"></div>
+    </div>
+    <nav id="breadcrumbs">
+      <ol>
+        <li id="connect-to-tor">
+          <div class="breadcrumb-item" role="link" tabindex="0">
+            <span id="connect-to-tor-icon" class="breadcrumb-icon"></span>
+            <span class="breadcrumb-label"></span>
+          </div>
+        </li>
+        <li id="connection-assist">
+          <div class="breadcrumb-separator breadcrumb-icon"></div>
+          <div class="breadcrumb-item" role="link" tabindex="0">
+            <span id="connection-assist-icon" class="breadcrumb-icon"></span>
+            <span class="breadcrumb-label"></span>
+          </div>
+        </li>
+        <li id="try-bridge">
+          <div class="breadcrumb-separator breadcrumb-icon"></div>
+          <div class="breadcrumb-item" role="link" tabindex="0">
+            <span id="try-bridge-icon" class="breadcrumb-icon"></span>
+            <span class="breadcrumb-label"></span>
+          </div>
+        </li>
+      </ol>
+    </nav>
+    <div class="torconnect-stage-content" data-stage-name="ProviderStopped">
+      <img class="torconnect-icon assist-icon" alt="" />
+      <h1
+        class="torconnect-heading"
+        tabindex="-1"
+        data-l10n-id="tor-connect-tor-not-working-heading"
+      ></h1>
+      <div class="torconnect-text-container">
+        <p data-l10n-id="tor-connect-tor-not-working-intro"></p>
+        <p
+          class="torconnect-list-intro"
+          data-l10n-id="tor-connect-tor-not-working-cause-intro"
+        ></p>
+        <ul>
+          <li
+            class="provider-config-debugging"
+            data-l10n-id="tor-connect-tor-not-working-cause-applications"
+          ></li>
+          <li
+            class="provider-config-debugging"
+            data-l10n-id="tor-connect-tor-not-working-cause-files"
+          ></li>
+          <li
+            class="provider-config-debugging"
+            data-l10n-id="tor-connect-tor-not-working-cause-other"
+          ></li>
+          <li
+            class="provider-generic-debugging"
+            data-l10n-id="tor-connect-tor-not-working-cause-generic"
+          ></li>
+        </ul>
+        <p
+          class="torconnect-list-intro"
+          data-l10n-id="tor-connect-tor-not-working-resolve-intro"
+        ></p>
+        <ul>
+          <li
+            class="provider-config-debugging"
+            data-l10n-id="tor-connect-tor-not-working-resolve-applications"
+          ></li>
+          <li
+            class="provider-config-debugging"
+            data-l10n-id="tor-connect-tor-not-working-resolve-files"
+          ></li>
+          <li
+            class="provider-config-debugging"
+            data-l10n-id="tor-connect-tor-not-working-resolve-restart-long"
+          ></li>
+          <li
+            class="provider-generic-debugging"
+            data-l10n-id="tor-connect-tor-not-working-resolve-restart-short"
+          ></li>
+        </ul>
+        <p data-l10n-id="tor-connect-tor-not-working-support">
+          <a
+            is="moz-support-link"
+            data-l10n-name="support-link"
+            support-page="tor-manual:get-in-touch__bug-or-feedback"
+          >
+          </a>
+        </p>
+        <a
+          is="moz-support-link"
+          support-page="tor-manual:encountering-issues__troubleshooting"
+        ></a>
+      </div>
+      <div class="torconnect-controls-container">
+        <div id="restart-provider-failed" role="alert">
+          <img id="restart-provider-failed-icon" alt="" />
+          <span
+            data-l10n-id="tor-connect-tor-not-working-restarting-failed"
+          ></span>
+        </div>
+        <moz-button
+          id="restart-provider-button"
+          type="primary"
+          data-l10n-id="tor-connect-tor-not-working-restart-button"
+        ></moz-button>
+      </div>
+    </div>
+    <div id="connectPageContainer" class="torconnect-stage-content">
+      <img id="tor-connect-icon" class="torconnect-icon" alt="" />
+      <h1
+        id="tor-connect-heading"
+        class="torconnect-heading"
+        tabindex="-1"
+      ></h1>
+      <div class="torconnect-text-container">
+        <div id="connectLongContent">
+          <p id="connectLongContentText"></p>
+        </div>
+        <div id="connectShortDesc">
+          <p id="connectShortDescText"></p>
+        </div>
+
+        <button id="viewLogButton"></button>
+
+        <div id="quickstartContainer">
+          <moz-toggle id="quickstartToggle"></moz-toggle>
+        </div>
+      </div>
+      <div class="torconnect-controls-container">
+        <button id="restartButton" hidden="true"></button>
+        <button id="configureButton" hidden="true"></button>
+        <button id="cancelButton" hidden="true"></button>
+        <button id="connectButton" hidden="true" class="tor-button"></button>
+        <label id="locationDropdownLabel" for="regions-select"></label>
+        <select id="regions-select" hidden="hidden">
+          <option id="first-region-option"></option>
+          <optgroup id="frequent-regions-option-group"></optgroup>
+          <optgroup id="full-regions-option-group"></optgroup>
+        </select>
+        <button id="tryBridgeButton" hidden="true" class="tor-button"></button>
+      </div>
+    </div>
+    <svg id="purili-route" viewBox="0 0 610 720" aria-hidden="true">
+      <path class="line" d="M80 640 220 470 120 290 360 210 470 90" />
+      <g class="you">
+        <circle cx="80" cy="640" r="46" /><path d="M60 624h40v27H60zM54 658h52" />
+        <text x="144" y="636" data-l10n-id="purili-connect-you"></text>
+        <text class="sub" x="144" y="658" data-l10n-id="purili-connect-you-detail"></text>
+      </g>
+      <g class="relay">
+        <circle cx="220" cy="470" r="46" /><path d="M202 462h36M202 478h36" />
+        <text x="284" y="466" data-l10n-id="purili-connect-first"></text>
+        <text class="sub" x="284" y="488" data-l10n-id="purili-connect-first-detail"></text>
+      </g>
+      <g class="relay">
+        <circle cx="120" cy="290" r="46" /><path d="M102 282h36M102 298h36" />
+        <text x="184" y="296" data-l10n-id="purili-connect-second"></text>
+        <text class="sub" x="184" y="318" data-l10n-id="purili-connect-second-detail"></text>
+      </g>
+      <g class="relay">
+        <circle cx="360" cy="210" r="46" /><path d="M342 202h36M342 218h36" />
+        <text x="424" y="216" data-l10n-id="purili-connect-third"></text>
+        <text class="sub" x="424" y="238" data-l10n-id="purili-connect-third-detail"></text>
+      </g>
+      <g class="site">
+        <circle cx="470" cy="90" r="46" /><g><circle cx="470" cy="90" r="21" /><ellipse cx="470" cy="90" rx="9" ry="21" /><path d="M449 90h42" /></g>
+        <text x="402" y="82" text-anchor="end" data-l10n-id="purili-connect-website"></text>
+        <text class="sub" x="402" y="104" text-anchor="end" data-l10n-id="purili-connect-website-detail"></text>
+      </g>
+    </svg>
+    <script src="chrome://browser/content/torconnect/aboutTorConnect.js"></script>
+    <!-- inline connect.js -->
+  </body>
+</html>

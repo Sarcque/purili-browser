@@ -1,0 +1,6 @@
+# Add to /etc/tor/torrc on the update server. The address appears in
+# /var/lib/tor/purili-updates/hostname. Back up that folder: if it is lost,
+# installed browsers can no longer find the server.
+HiddenServiceDir /var/lib/tor/purili-updates
+HiddenServicePort 80 unix:/run/purili-updates/web.sock
+HiddenServiceEnableIntroDoSDefense 1

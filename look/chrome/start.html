@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Purili start page. Replaces about:tor through an override in purili.manifest. -->
+<html>
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src chrome:; object-src 'none'" />
+    <title data-l10n-id="newtab-page-title"></title>
+    <link rel="icon" href="chrome://branding/content/icon32.png" />
+    <!-- inline tokens.css -->
+    <!-- inline start.css -->
+    <link rel="localization" href="branding/brand.ftl" />
+    <link rel="localization" href="browser/newtab/newtab.ftl" />
+    <link rel="localization" href="toolkit/global/tor-browser.ftl" />
+    <link rel="localization" href="browser/purili.ftl" />
+    <!-- inline start.js -->
+  </head>
+  <body>
+    <main>
+      <h1>Purili<span>.</span></h1>
+      <form id="search-form" method="get" rel="noreferrer" action="https://puri.li/search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" /><path d="m21 21-6-6" />
+        </svg>
+        <input id="search-input" name="q" type="text" autocomplete="off" data-l10n-id="purili-start-search" />
+        <button data-l10n-id="purili-start-search-button"></button>
+      </form>
+      <p id="tor-check" class="note" hidden data-l10n-id="tor-browser-home-tor-check-warning">
+        <a data-l10n-name="tor-check-link" href="https://check.torproject.org/" target="_blank"></a>
+      </p>
+      <div class="cards">
+        <section class="card">
+          <h2 id="tor-heading" data-l10n-id="purili-start-tor-heading"></h2>
+          <p data-l10n-id="purili-start-tor-body"></p>
+          <button id="see-route" class="link" data-l10n-id="purili-start-tor-link"></button>
+        </section>
+        <section class="card off">
+          <h2 data-l10n-id="purili-start-off-heading"></h2>
+          <p data-l10n-id="purili-start-off-body"></p>
+          <button id="open-without-tor" class="link" data-l10n-id="purili-start-off-link"></button>
+        </section>
+      </div>
+      <p class="note" data-l10n-id="purili-start-erased"></p>
+      <p id="updated" class="note" hidden><a data-l10n-name="update-link" target="_blank"></a></p>
+    </main>
+  </body>
+</html>

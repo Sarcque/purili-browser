@@ -1,0 +1,11 @@
+# Lets Purili's own copy of bubblewrap set up the closed-off network on systems
+# where AppArmor blocks this for other apps, such as Ubuntu 23.10 and later.
+# Install as /etc/apparmor.d/purili-browser, then: apparmor_parser -r that file.
+# NOT YET TESTED on a system with AppArmor.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile purili-browser-wall /opt/purili-browser/bwrap flags=(unconfined) {
+  userns,
+  include if exists <local/purili-browser>
+}

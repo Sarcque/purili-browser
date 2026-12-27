@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: grid; align-content: center; background: var(--purili-paper); color: var(--purili-ink); font: 16px/1.45 var(--purili-font); color-scheme: light; }
+main { width: min(740px, 100% - 48px); margin: 24px auto; }
+h1 { font-size: 88px; line-height: 1; letter-spacing: -.05em; font-weight: 650; margin: 0 0 40px; }
+h1 span { color: var(--purili-moss); }
+form { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--purili-moss); padding: 0 0 11px 2px; }
+form:focus-within { box-shadow: 0 1px 0 var(--purili-moss); }
+form svg { flex: none; color: var(--purili-moss); }
+input { flex: 1; min-width: 0; border: 0; padding: 0; background: none; outline: 0; color: inherit; font: inherit; font-size: 20px; }
+input::placeholder { color: var(--purili-ink-soft); opacity: 1; }
+form button { border: 0; border-radius: 99px; background: var(--purili-ink); color: var(--purili-paper); font: 600 17px var(--purili-font); padding: 12px 29px; cursor: pointer; }
+form button:hover { background: var(--purili-moss); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 48px 0 32px; }
+.card { border-radius: 18px; padding: 24px; background: var(--purili-green-card); }
+.card.off { background: var(--purili-off-card); }
+.card h2 { font-size: 20px; line-height: 1.3; font-weight: 650; margin: 0 0 6px; }
+.card p { margin: 0 0 16px; color: #45463c; }
+.link { appearance: none; border: 0; background: none; padding: 0; color: inherit; font: 600 16px var(--purili-font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: start; }
+.link:hover { text-decoration-thickness: 2px; }
+.note { margin: 0 0 8px; color: #45463c; }
+.note a { color: inherit; }
+#tor-check { margin-top: 24px; }
+:focus-visible { outline: 2px solid var(--purili-moss); outline-offset: 3px; }
+input:focus-visible { outline: 0; }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 60px; } }

@@ -1,0 +1,24 @@
+/* Purili Browser design tokens. Loaded only by browser UI and built-in pages.
+   Never register this font system-wide: websites must not be able to use it. */
+@font-face { font-family: "Purili Sans"; font-weight: 100 900; src: url("chrome://purili/content/HankenGrotesk-latin.woff2") format("woff2"); }
+@font-face { font-family: "Purili Sans"; font-weight: 100 900; src: url("chrome://purili/content/HankenGrotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Purili Sans"; font-weight: 100 900; src: url("chrome://purili/content/HankenGrotesk-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Purili Sans"; font-weight: 100 900; src: url("chrome://purili/content/HankenGrotesk-cyrillic-ext.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+:root {
+  --purili-font: "Purili Sans", system-ui, sans-serif;
+  --purili-frame: #26331f;       /* window frame, Connect screen */
+  --purili-raised: #405234;      /* selected tab, pills, relays */
+  --purili-field: #182113;       /* address bar */
+  --purili-sage: #9baa86;        /* accent on dark */
+  --purili-sage-text: #b9c4aa;   /* secondary text on dark */
+  --purili-moss: #3a4a2e;        /* accent on light */
+  --purili-paper: #f3f2ee;
+  --purili-ink: #15150f;
+  --purili-ink-soft: #55564b;
+  --purili-mist: #e7eae1;        /* secondary buttons */
+  --purili-green-card: #dde3d3;
+  /* Orange has one meaning: Tor is off. Use it for nothing else. */
+  --purili-off: #ff9a5c;
+  --purili-off-card: #ffd9bf;
+  --purili-off-text: #9a3f0b;
+}

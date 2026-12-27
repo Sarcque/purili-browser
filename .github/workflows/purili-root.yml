@@ -1,0 +1,48 @@
+# The only workflow that can use the automatic root key.
+name: Purili root key
+on:
+  schedule:
+    - cron: "17 5 1 * *" # monthly: extend the root file when it expires soon
+  workflow_dispatch:
+    inputs:
+      new_root:
+        description: Contents of a root.json signed by the new hardware root key
+        required: true
+permissions: {}
+env:
+  PURILI_METADATA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/metadata
+jobs:
+  root:
+    if: vars.PURILI_UPDATES == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: purili-root
+    concurrency: { group: purili-state }
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: updates, path: state, persist-credentials: true }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version-file: updates/go.mod, cache: false }
+      - env:
+          ROOT_KEY: ${{ secrets.ROOT_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          NEW_ROOT: ${{ inputs.new_root }}
+        run: |
+          if [ -z "$ROOT_KEY" ]; then echo "no automatic root key: nothing to do"; exit 0; fi
+          umask 077
+          printf '%s\n' "$ROOT_KEY" > "$RUNNER_TEMP/root.pem"
+          (cd updates && go build -o "$RUNNER_TEMP/purili-release" ./cmd/purili-release)
+          if [ -z "$NEW_ROOT" ]; then
+            "$RUNNER_TEMP/purili-release" renew --repo state --sign "file:$RUNNER_TEMP/root.pem"
+            updates/ci/push.sh "$PWD/state" "Extend the root file"
+            exit 0
+          fi
+          printf '%s\n' "$NEW_ROOT" > "$RUNNER_TEMP/new.json"
+          "$RUNNER_TEMP/purili-release" cosign --repo state --root "$RUNNER_TEMP/new.json" \
+            --sign "file:$RUNNER_TEMP/root.pem" --out root.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.new_root
+        with: { name: signed-root, path: root.json }

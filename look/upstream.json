@@ -1,0 +1,15 @@
+{
+ "app:chrome/browser/content/browser/abouttor/aboutTor.html": "5d7126e93273b850ec7b03eefef3dba34f9f473a80eee1827c0adee987387e2b",
+ "app:chrome/browser/content/browser/abouttor/aboutTor.js": "94d85b9c41d26469cba3b5a5aecc0e3c5bc19341971ac443439037af19bab62b",
+ "app:chrome/browser/content/browser/torconnect/aboutTorConnect.html": "f0eebc40c385afe48e3006a34645b1e3134c5392f2c8582f3f2fae7bd1327fd3",
+ "app:chrome/browser/content/browser/torconnect/aboutTorConnect.js": "4aaad5a2d498f84ce63055791bf128e45742701b007d9e135eea2f878e08b7b0",
+ "app:chrome/browser/content/browser/torconnect/aboutTorConnect.css": "9d2c62d0d738e556a15b1e2edbc3ae33abb1b68556cbe78921c0a5dff1b95ccd",
+ "app:chrome/browser/content/browser/newidentity.js": "a6d18fb8cd6b535eb4d2612ede1e5f365e7a0e0e19b0a04e87f28ec8aa248d8e",
+ "app:chrome/browser/content/browser/torCircuitPanel.js": "e0cb551a41457e3c804e53980ae3687caf4e5500c8288c2526b25f928e40fc33",
+ "app:chrome/browser/content/browser/aboutDialog.xhtml": "b1a84dfa6b294fbc3eae5de19eb00381b6878bd24a429926ea2ccf9c08b1efd7",
+ "gre:moz-src/browser/components/abouttor/AboutTorChild.sys.mjs": "16eb8ac3b10ff4d6f7f953127713626253239344b351c41c0acd6763cddf0e45",
+ "gre:moz-src/browser/components/abouttor/AboutTorParent.sys.mjs": "7ccdbd15696caed741f39e37781e9699d7f58512dfa8fb79a8e12519e68b7cda",
+ "gre:moz-src/browser/components/torconnect/TorConnectParent.sys.mjs": "2a6c835bfd6bc351322db5141d9a916cd4625dbd853a74680f86cdd12dce06f1",
+ "gre:moz-src/toolkit/components/securitylevel/SecurityLevel.sys.mjs": "4243f7469262adf88bbfad1100e335854acc651ef670e383eac679ee9d65a3ed",
+ "gre:chrome/toolkit/content/global/search/base-browser-search-engines.json": "99c81dbb900432775f94fbde4d04d4f7d4476d9b5838ef8b158f2c062e35fff7"
+}

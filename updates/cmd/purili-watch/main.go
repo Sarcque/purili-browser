@@ -43,6 +43,7 @@ type watcher struct {
 	arch      string
 	revision  int
 	next      bool
+	fetch     string
 	st        state
 }
 
@@ -55,6 +56,7 @@ func main() {
 	flag.StringVar(&w.arch, "arch", "linux-x86_64", "platform")
 	flag.IntVar(&w.revision, "rebuild", 0, "build this Purili revision of the current Tor Browser version")
 	flag.BoolVar(&w.next, "next-revision", false, "build again, to release a change in Purili itself")
+	flag.StringVar(&w.fetch, "fetch", "", "only download and verify this Tor Browser version, with its geckodriver, for tests")
 	flag.StringVar(&w.src.VersionURL, "version-url", upstream.DefaultVersionURL, "where the current version is announced")
 	flag.StringVar(&w.src.DistURL, "dist-url", upstream.DefaultDistURL, "where releases are downloaded")
 	flag.Parse()
@@ -63,9 +65,16 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	if w.work == "" || w.build == "" {
+	if w.work == "" || (w.build == "" && w.fetch == "") {
 		fmt.Fprintln(os.Stderr, "purili-watch: --work and --build are required")
 		os.Exit(2)
+	}
+	if w.fetch != "" {
+		if err := w.fetchForTests(ctx); err != nil {
+			fmt.Fprintln(os.Stderr, "purili-watch:", err)
+			os.Exit(1)
+		}
+		return
 	}
 	if err := w.load(); err != nil {
 		fmt.Fprintln(os.Stderr, "purili-watch:", err)
@@ -76,6 +85,15 @@ func main() {
 		fmt.Fprintln(os.Stderr, "purili-watch:", err)
 		os.Exit(1)
 	}
+}
+
+func (w *watcher) fetchForTests(ctx context.Context) error {
+	v, err := version.ParseUpstream(w.fetch)
+	if err != nil {
+		return err
+	}
+	_, err = w.src.Fetch(ctx, v, w.work, []string{"tor-browser-" + w.arch + "-%s.tar.xz", "geckodriver-" + w.arch + "-%s.tar.xz"})
+	return err
 }
 
 func (w *watcher) run(ctx context.Context) error {

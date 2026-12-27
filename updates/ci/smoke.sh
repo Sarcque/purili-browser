@@ -1,9 +1,13 @@
 #!/bin/bash
-# Refuses a release that doesn't start. Nobody tries a build by hand before it
-# goes out, so this must pass first.
-# usage: smoke.sh STAGED WORK      Needs python3 with Pillow, jq and zstd.
+# Refuses a release that websites can tell from Tor Browser, or that doesn't
+# start. Nobody tries a build by hand before it goes out, so this must pass first.
+# usage: smoke.sh STAGED WORK REFERENCE
+#   REFERENCE  result of fetch-reference.sh
+# Needs jq, zstd, requirements-test.txt and the packages named in
+# look/tools/check.sh.
 set -euo pipefail
-staged=$(realpath "$1"); mkdir -p "$2"; work=$(realpath "$2")
+staged=$(realpath "$1"); mkdir -p "$2"; work=$(realpath "$2"); reference=$(realpath "$3")
+look=$(realpath "$(dirname "$0")/../../look")
 version=$(jq -r .version "$staged/request.json")
 tree=$work/tree; mkdir "$tree"
 echo "$(jq -r .sha256 "$staged/request.json")  $staged/$(jq -r .file "$staged/request.json")" | sha256sum -c -
@@ -16,6 +20,9 @@ for program in purili-wall purili-update downloads/outside/purili_downloads.py h
   [[ -x $tree/programs/$program ]] || { echo "programs/$program is missing" >&2; exit 1; }
 done
 [[ -f $tree/Browser/purili/ublock-origin.xpi ]]
+
+# First, because a browser that has run leaves files in its own folder.
+GECKODRIVER=$reference/geckodriver bash "$look/tools/check.sh" "$tree" "$reference/tor-browser.tar.xz"
 
 # Draw a page in a known colour. A browser that can't start draws nothing.
 mkdir "$work/home"

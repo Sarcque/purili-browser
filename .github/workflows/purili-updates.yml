@@ -45,8 +45,7 @@ jobs:
           PURILI_NOTICES: ${{ runner.temp }}/notices
           CHANGE: ${{ inputs.purili_change }}
         run: |
-          echo 'pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca' > "$RUNNER_TEMP/requirements.txt"
-          pip install --user --break-system-packages --require-hashes -r "$RUNNER_TEMP/requirements.txt"
+          pip install --user --break-system-packages --require-hashes -r updates/ci/requirements-build.txt
           flags=(); if [ "$CHANGE" = true ]; then flags=(--next-revision); fi
           updates/ci/build.sh state "$RUNNER_TEMP/work" "${flags[@]}"
           if [ -d "$RUNNER_TEMP/work/staged" ]; then
@@ -67,7 +66,7 @@ jobs:
           path: ${{ runner.temp }}/notices
           if-no-files-found: ignore
 
-  # The browser must start, and its updater must reach the live address.
+  # Websites must see the same as in Tor Browser, the browser must start, and its updater must reach the live address.
   test:
     needs: build
     if: needs.build.outputs.new
@@ -83,23 +82,22 @@ jobs:
         with: { go-version-file: updates/go.mod, cache: false }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: staged-a, path: staged }
-      - name: Start the browser
+      - name: Compare with Tor Browser, and start the browser
         run: |
-          echo 'pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca' > "$RUNNER_TEMP/requirements.txt"
-          pip install --user --break-system-packages --require-hashes -r "$RUNNER_TEMP/requirements.txt"
-          sudo apt-get update -q && sudo apt-get install -yq zstd libgtk-3-0t64 libdbus-glib-1-2 libasound2t64
-          updates/ci/smoke.sh staged smoke
-      - name: Compare with Tor Browser, and click through Purili
-        run: |
-          sudo apt-get install -yq xvfb openbox picom imagemagick xdotool
-          pip install --user --break-system-packages selenium==4.55.0
-          updates/ci/look.sh smoke/tree "$RUNNER_TEMP/look"
+          pip install --user --break-system-packages --require-hashes -r updates/ci/requirements-test.txt
+          sudo apt-get update -q && sudo apt-get install -yq zstd xvfb openbox picom imagemagick openssl \
+            libgtk-3-0t64 libdbus-glib-1-2 libasound2t64
+          updates/ci/fetch-reference.sh staged reference
+          SCREENSHOTS="$PWD/screenshots" updates/ci/smoke.sh staged smoke reference
       - name: Start the Tor that comes with the build
         run: |
           cd smoke/tree/Browser/TorBrowser/Tor
           LD_LIBRARY_PATH=. ./tor --SocksPort "unix:$RUNNER_TEMP/socks" --DataDirectory "$RUNNER_TEMP/tor" \
             --Log "notice file $RUNNER_TEMP/tor.log" --RunAsDaemon 1
           timeout 180 sh -c "until grep -q 'Bootstrapped 100%' '$RUNNER_TEMP/tor.log'; do sleep 2; done"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: screenshots, path: screenshots, if-no-files-found: ignore }
       - name: Ask the live address with the new updater
         run: |
           released=$(jq -r '.built // empty' state/watch.json 2>/dev/null || true)

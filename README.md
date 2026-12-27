@@ -84,6 +84,8 @@ This copy never updates itself.
 | [`page-tools`](page-tools/README.md) | Screenshots and saving media |
 | [`updates`](updates/README.md) | Signed updates, switched off for now |
 
+For contributors: [TESTING.md](TESTING.md) lists what is tested and what is next, and [AGENTS.md](AGENTS.md) has the commands and rules.
+
 ## Licence
 
 Purili's own code is under [GPL-3.0](LICENSE). Parts by others keep their licences; see [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -72,7 +72,8 @@ release breaks something, fix it and do the same. Users can't go back to an olde
 
 When an issue says that Tor Browser's signing key runs out, refresh `trust/torbrowser.gpg` from the Tor Project and
 compare the fingerprint with https://support.torproject.org/tbb/how-to-verify-signature. When it says that a build
-failed, Tor Browser probably changed a file that Purili builds on; `look/build.py` names it.
+failed, Tor Browser probably changed a file that Purili builds on; `look/build.py` names it. Review that file before recording it with
+`--accept-upstream`. The workflows must never use that flag, because nobody would have looked.
 
 ## Moving to hardware keys
 
@@ -169,6 +170,8 @@ accept throwaway keys; normal builds refuse them.
 
 ## Not done yet
 
+- The automatic test (`look/tools/check.sh`) uses a pretend Tor, and doesn't cover the Safest level's fingerprint, Wayland, or ad
+  blocking switched on. It has not run on a GitHub machine yet.
 - The first installation: how users get and verify the very first copy.
 - ARM64: the programs support it, but only x86-64 was tested.
 - Smaller downloads. Every update is the whole browser, about 180 MB.

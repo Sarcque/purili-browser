@@ -30,7 +30,7 @@ The ad blocker, orange window, page tools and downloads rows, and `refuse.sh`, `
 - [ ] Rehearsal of releases and updates on the combined build: `updates/test/private-tor.sh`, then `updates/test/rehearsal.sh`. The last try stopped because the test Tor network didn't start in time. It passed on an earlier build.
 - [ ] The workflows on GitHub, including `checks.yml`.
 - [ ] The updater together with the launcher.
-- [ ] Ubuntu 23.10 or later with AppArmor and `network-wall/packaging/apparmor-purili-browser`.
+- [ ] Ubuntu 23.10 or later with AppArmor and `network-wall/packaging/apparmor-purili-browser`. The profile covers only the launcher's own `bwrap`. The orange window and the download cleaner start the system's `bwrap`, which GitHub's Ubuntu 24.04 blocked in the first run of `checks.yml`, so they need approval too.
 - [ ] Wayland, ARM64, bridges, languages other than English.
 - [ ] Fingerprint at Safest, and with ad blocking on.
 - [ ] An independent security review.

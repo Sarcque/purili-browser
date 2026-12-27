@@ -4,6 +4,18 @@ from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 
+def level_prefs(level):
+    """Settings of a browser that has restarted into a security level.
+
+    The same values as kSecuritySettings in Tor Browser's SecurityLevel.sys.mjs.
+    """
+    if level == "standard":
+        return {}
+    return {"browser.security_level.security_slider": {"safest": 1, "safer": 2}[level],
+            "javascript.options.ion": False, "javascript.options.baselinejit": False, "javascript.options.native_regexp": False,
+            "mathml.disabled": True, "gfx.font_rendering.graphite.enabled": False,
+            "gfx.font_rendering.opentype_svg.enabled": False, "svg.disabled": level == "safest"}
+
 class TB:
     def __init__(self, root, display, size=(1440, 960), prefs=None, mock=True, marionette_port=None):
         self.browser = os.path.join(root, "Browser")
@@ -21,6 +33,10 @@ class TB:
         o = Options()
         o.binary_location = os.path.join(self.browser, "firefox.real")
         o.add_argument("-remote-allow-system-access")
+        # Test browsers leave out built-in add-ons, but NoScript is what blocks
+        # scripts at the higher security levels.
+        o.set_preference("extensions.installDistroAddons", True)
+        o.set_preference("extensions.enabledScopes", 5)
         for k, v in (prefs or {}).items(): o.set_preference(k, v)
         port = 4400 + display
         s = Service(os.environ.get("GECKODRIVER", "geckodriver"), port=port, env=env, log_output=f"/tmp/gd{display}.log",

@@ -5,7 +5,7 @@
 ![The Purili start page](look/screenshots/start.png)
 
 > [!WARNING]
-> **This is an early test version. Don't rely on it for your safety.** Nobody outside the project has reviewed it, and it hasn't been tested on the real Tor network. It isn't ready to be passed on to other people until it has been tested on the real Tor network, on a normal Linux desktop, and with the extra approval step that recent Ubuntu versions need. If you are at risk, use [Tor Browser](https://www.torproject.org/download/).
+> **This is an early test version. Don't rely on it for your safety.** A basic connection through the real Tor network and clean shutdown have passed on Linux Mint, but the latest fingerprint test found page-size differences from Tor Browser in three first-start situations. The full desktop checklist, recent Ubuntu/AppArmor testing and an independent security review are still outstanding. See [TESTING.md](TESTING.md) for the results and limits. If you are at risk, use [Tor Browser](https://www.torproject.org/download/).
 
 ## What it does
 
@@ -44,13 +44,23 @@
 On one Ubuntu 24.04 computer, x86-64, with Tor Browser 16.0.4:
 
 - A simulated hacked browser tried to get past the network wall, on a private test Tor network. No attempt to reach the internet outside Tor succeeded.
-- Our tests found no difference between what websites see in Purili and in Tor Browser, in 20 situations with ad blocking off. That doesn't prove that none exists.
+- Earlier fingerprint tests passed in 20 situations with ad blocking off. The latest rerun on Linux Mint found differences in three first-start situations; see below.
 - A complete build connects, opens and downloads through the test network, with its helper programs running.
 - Two builds from the same input were identical.
 
+On 27 December 2026, revision `368abdf` was also tested on Linux Mint 21.3, x86-64, using X11 virtual displays:
+
+- Both Go suites and `go vet` passed; Python handoff and download unit tests passed (14 and 9 tests), as did the shell-script checks.
+- All 34 window checks, 39 screenshot/media checks and 10 browser-download checks passed. The closed-network ad blocker, handoff and closing suites passed 24, 27 and 9 checks.
+- A separate test copy connected through the real Tor network behind the network wall. Tor Project's HTTPS check API confirmed Tor use. Closing its window normally ended the launcher with code 0 and left none of its processes running.
+- Two fresh builds from the same archive, Go version and pinned Pillow version were identical.
+- The fingerprint comparison **failed**: in first-start cases at 1200×800, 1536×864 and 1920×1080, the page was 100 pixels taller than in Tor Browser. The other 17 situations matched the measured values. This is a known difference, not a claim of fingerprint equivalence.
+
+The real-Tor check covered basic connectivity and shutdown, not the complete real-desktop checklist. Private-network escape tests from the earlier Ubuntu run were not rerun in this session.
+
 ## Not finished or not tested
 
-- The real Tor network, and networks that block Tor. There is no setting for bridges in the Connect window yet.
+- The complete desktop checklist on the real Tor network, and networks that block Tor. Only basic real-Tor connectivity and shutdown have been verified so far. There is no setting for bridges in the Connect window yet.
 - Wayland, ARM64, and computers with AppArmor. Ubuntu 23.10 and later need an extra AppArmor profile, which is untested.
 - Sound, camera, printing and graphics acceleration don't work behind the wall.
 - A hacked browser can still learn your computer's user name and, on X11, read window titles and the clipboard.

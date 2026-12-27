@@ -4,8 +4,8 @@
 # private Tor network. Then it moves an installed copy to hardware keys.
 # usage: rehearsal.sh DIR SOURCE
 #   DIR     holds tor/ from private-tor.sh, whose web socket was DIR/srv/web.sock
-#   SOURCE  folder with all of Purili's source
-# Needs nginx, softhsm2, opensc, jq and zstd. DIR/cache/VERSION may hold Tor
+#   SOURCE  folder with look/, network-wall/, updates/ and the other parts
+# Needs nginx, softhsm2, opensc, and all that ci/smoke.sh needs. DIR/cache/VERSION may hold Tor
 # Browser files that were downloaded before.
 set -euo pipefail
 T=$(realpath "$1"); source=$(realpath "$2")
@@ -47,7 +47,7 @@ cat > server.git/hooks/post-receive <<HOOK
 git --work-tree="$R/pages" checkout -qf updates
 HOOK
 chmod +x server.git/hooks/post-receive
-git init -q -b main repo; cp -r "$source"/{look,network-wall,downloads,page-tools,tor-off-and-adblock,updates} repo/; chmod +x repo/updates/{ci,build}/*.sh
+git init -q -b main repo; cp -r "$source"/* repo/; chmod +x repo/updates/{ci,build}/*.sh
 : > repo/updates/trust/root.json
 git -C repo add -A; git -C repo -c user.name=t -c user.email=t@example.invalid commit -qm source
 git -C repo remote add origin "$R/server.git"
@@ -65,7 +65,9 @@ release() { # release NAME [flags]: the build, test and publish jobs
     "$ci/build.sh" state "$n/$m" "$@" > "$n/$m.log" 2>&1 & wait_for+=("$!")
   done
   for p in "${wait_for[@]}"; do wait "$p" || { tail "$n"/*.log; exit 1; }; done; wait_for=()
-  "$ci/smoke.sh" "$n/a/staged" "$n/smoke"
+  mkdir -p "$n/reference"; [[ ! -d $T/cache ]] || cp "$T"/cache/*/* "$n/reference/"
+  "$ci/fetch-reference.sh" "$n/a/staged" "$n/reference"
+  "$ci/smoke.sh" "$n/a/staged" "$n/smoke" "$n/reference"
 }
 wait_for=()
 export PURILI_RELEASE_KEY PURILI_ONLINE_KEY
